@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Globaler Chat</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="dot" aria-hidden="true"></div>
+        <h1>Globaler Chat</h1>
+      </div>
+      <div class="status">
+        <span id="connDot" class="conn-dot" aria-hidden="true"></span>
+        <span id="connText">nicht verbunden</span>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="meta">
+        <label class="field">
+          <span>Name</span>
+          <input id="name" type="text" maxlength="24" placeholder="z.B. Chef" />
+        </label>
+        <label class="field">
+          <span>Raum</span>
+          <select id="room">
+            <option value="global" selected>global</option>
+            <option value="deutsch">deutsch</option>
+            <option value="random">random</option>
+          </select>
+        </label>
+        <button id="clearLocal" class="ghost" type="button" title="Löscht nur deinen lokalen Verlauf-Cache">Local Cache leeren</button>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite" aria-label="Chat Nachrichten"></div>
+
+      <form id="form" class="composer" autocomplete="off">
+        <input id="message" type="text" maxlength="400" placeholder="Nachricht schreiben…" />
+        <button id="send" type="submit">Senden</button>
+      </form>
+
+      <details class="help">
+        <summary>Setup / Hinweise</summary>
+        <ul>
+          <li>Diese Seite nutzt <strong>Supabase</strong> als Backend (Realtime + Datenbank). Ohne Backend geht „globaler Chat“ nicht.</li>
+          <li>Du musst in <code>config.js</code> deine <strong>Supabase URL</strong> und den <strong>anon key</strong> eintragen.</li>
+          <li>Für echte Nutzung: unbedingt Spam-Schutz, Moderation und Auth hinzufügen (sonst wird’s schnell missbraucht).</li>
+        </ul>
+      </details>
+    </section>
+
+    <footer class="footer">
+      <span>Demo-Chat • Keine Garantien • Bitte nicht für sensible Daten nutzen</span>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
