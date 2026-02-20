@@ -1,5 +1,21 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { SUPABASE_URL, SUPABASE_ANON_KEY, INITIAL_LIMIT } from "./config.js";
+// ---- DEBUG (zeigt Fehler direkt im Chatfenster) ----
+window.addEventListener("error", (e) => {
+  const msg = `JS error: ${e.message}`;
+  const box = document.getElementById("messages");
+  if (box) box.innerHTML = `<div class="msg"><div class="msg-head"><span class="msg-name">system</span><span class="msg-room">debug</span><span>–</span></div><div class="msg-text">${msg}</div></div>`;
+  const ct = document.getElementById("connText");
+  if (ct) ct.textContent = "Fehler (siehe Debug)";
+});
+
+window.addEventListener("unhandledrejection", (e) => {
+  const msg = `Promise error: ${String(e.reason?.message || e.reason)}`;
+  const box = document.getElementById("messages");
+  if (box) box.innerHTML = `<div class="msg"><div class="msg-head"><span class="msg-name">system</span><span class="msg-room">debug</span><span>–</span></div><div class="msg-text">${msg}</div></div>`;
+  const ct = document.getElementById("connText");
+  if (ct) ct.textContent = "Fehler (siehe Debug)";
+});
 
 const el = (id) => document.getElementById(id);
 
